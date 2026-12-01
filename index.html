@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Priya Taylor — Smart Stitching & Calendar Manager</title>
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#e11d48" /> 
+  <meta name="theme-color" content="#e11d48" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +23,7 @@
 </head>
 <body class="text-slate-800 antialiased select-none">
 
-  <!-- ==================== 1. FIRST-TIME SETUP SCREEN (FRESH, NO SAVED DATA) ==================== -->
+  <!-- ==================== 1. FIRST-TIME SETUP SCREEN (UNCHANGED) ==================== -->
   <div id="setup-screen" class="hidden fixed inset-0 z-50 bg-gradient-to-br from-rose-950 via-slate-900 to-slate-950 flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6 space-y-4 my-auto">
       <div class="text-center space-y-1">
@@ -73,7 +74,7 @@
     </div>
   </div>
 
-  <!-- ==================== 2. LOGIN GATE SCREEN ==================== -->
+  <!-- ==================== 2. LOGIN GATE SCREEN (UNCHANGED) ==================== -->
   <div id="login-screen" class="hidden fixed inset-0 z-50 bg-gradient-to-br from-rose-950 via-slate-900 to-slate-950 flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6 space-y-5">
       <div class="text-center space-y-1.5">
@@ -114,7 +115,7 @@
     </div>
   </div>
 
-  <!-- ==================== 2B. FORGOT ID / PASSWORD RECOVERY MODAL ==================== -->
+  <!-- ==================== 2B. FORGOT ID / PASSWORD RECOVERY MODAL (UNCHANGED) ==================== -->
   <div id="forgot-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -125,7 +126,6 @@
         <button onclick="closeForgotModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
       </div>
 
-      <!-- STEP 1: VERIFY REGISTERED WHATSAPP NUMBER -->
       <div id="forgot-step-1" class="space-y-3">
         <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Enter Registered WhatsApp Number</label>
         <input type="tel" inputmode="numeric" id="verify-wa-input" placeholder="e.g., 919876543210"
@@ -137,7 +137,6 @@
         </button>
       </div>
 
-      <!-- STEP 2: RECOVERED ID + SET NEW PASSWORD + SEND TO WHATSAPP -->
       <form id="forgot-reset-form" class="hidden space-y-3">
         <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
           <div class="text-[10px] font-bold uppercase text-emerald-700">Verified! Your Saved User ID is:</div>
@@ -172,7 +171,7 @@
           </div>
           <div class="truncate">
             <h1 class="text-base font-extrabold text-slate-900 leading-tight truncate">Priya Taylor</h1>
-            <p id="header-subtitle" class="text-[11px] font-medium text-slate-400">2027 – 2029 Calendar</p>
+            <p id="header-subtitle" class="text-[11px] font-medium text-slate-400">Calendar</p>
           </div>
         </div>
 
@@ -193,22 +192,16 @@
         </div>
       </div>
 
-      <!-- VIEW SWITCHER + FIXED '20' PREFIX WITH 27 / 28 / 29 SWITCHER -->
-      <div class="mt-2.5 flex items-center justify-between gap-1.5">
+      <!-- CLEAN VIEW SWITCHER + TODAY BUTTON + PREV/NEXT -->
+      <div class="mt-2.5 flex items-center justify-between gap-2">
         <div class="inline-flex bg-slate-100 p-1 rounded-xl">
-          <button onclick="setView('day')" id="tab-day" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Day</button>
-          <button onclick="setView('month')" id="tab-month" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Month</button>
-          <button onclick="setView('year')" id="tab-year" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Year</button>
+          <button onclick="setView('day')" id="tab-day" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">Day</button>
+          <button onclick="setView('month')" id="tab-month" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">Month</button>
+          <button onclick="setView('year')" id="tab-year" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">Year</button>
         </div>
 
-        <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl gap-0.5">
-          <span class="pl-2 pr-1 text-xs font-extrabold text-slate-400">20</span>
-          <button onclick="selectFixedYear(27)" id="yr-btn-27" class="px-2 py-1 rounded-lg text-xs font-extrabold transition">27</button>
-          <button onclick="selectFixedYear(28)" id="yr-btn-28" class="px-2 py-1 rounded-lg text-xs font-extrabold transition">28</button>
-          <button onclick="selectFixedYear(29)" id="yr-btn-29" class="px-2 py-1 rounded-lg text-xs font-extrabold transition">29</button>
-        </div>
-
-        <div class="flex items-center gap-1">
+        <div class="flex items-center gap-1.5">
+          <button onclick="jumpToToday()" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-extrabold active:scale-95 transition">Today</button>
           <button onclick="navigateDate(-1)" class="w-8 h-8 rounded-lg bg-slate-100 active:bg-slate-200 flex items-center justify-center text-slate-700 font-bold">‹</button>
           <button onclick="navigateDate(1)" class="w-8 h-8 rounded-lg bg-slate-100 active:bg-slate-200 flex items-center justify-center text-slate-700 font-bold">›</button>
         </div>
@@ -259,11 +252,13 @@
       <form id="order-form" class="space-y-4">
         <input type="hidden" id="edit-order-id" />
 
+        <!-- 1. QUICK-TAP STITCHING SERVICES -->
         <div>
           <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">1. Select Stitching Options</label>
           <div id="services-selector-list" class="space-y-2"></div>
         </div>
 
+        <!-- 2 & 3. CUSTOMER NAME & PHONE -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">2. Customer Name *</label>
@@ -277,40 +272,33 @@
           </div>
         </div>
 
-        <!-- 4. ORDER DATE (FIXED '20' + 27 / 28 / 29) -->
+        <!-- 4. ORDER DATE (11 MONTHS: DAY & MONTH ONLY; YEAR ASKED ONLY IN DECEMBER) -->
         <div>
-          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">4. Order Date</label>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">4. Order Date (Default Today)</label>
+            <span id="order-year-badge" class="text-[11px] font-bold text-slate-400"></span>
+          </div>
+          <div id="order-date-grid" class="grid grid-cols-2 gap-2">
             <select id="order-day" onchange="syncOrderDays()" class="px-3 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
-            <select id="order-month" onchange="syncOrderDays()" class="px-3 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
-            <div class="flex items-center rounded-xl border border-slate-200 bg-slate-50 px-2.5">
-              <span class="text-sm font-extrabold text-slate-400">20</span>
-              <select id="order-yr-suffix" onchange="syncOrderDays()" class="w-full py-3 bg-transparent text-sm font-extrabold text-slate-900 focus:outline-none">
-                <option value="27">27</option>
-                <option value="28">28</option>
-                <option value="29">29</option>
-              </select>
-            </div>
+            <select id="order-month" onchange="onOrderMonthChange()" class="px-3 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
+            <select id="order-year" onchange="syncOrderDays()" class="hidden px-3 py-3 rounded-xl border border-slate-300 bg-slate-100 text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
           </div>
         </div>
 
-        <!-- 5. DELIVERY DATE (FIXED '20' + 27 / 28 / 29) -->
+        <!-- 5. DELIVERY DATE (11 MONTHS: DAY & MONTH ONLY; YEAR ASKED ONLY IN DECEMBER) -->
         <div>
-          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">5. Delivery Date *</label>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">5. Delivery Date *</label>
+            <span id="delivery-year-badge" class="text-[11px] font-bold text-rose-500"></span>
+          </div>
+          <div id="delivery-date-grid" class="grid grid-cols-2 gap-2">
             <select id="delivery-day" onchange="syncDeliveryDays()" class="px-3 py-3 rounded-xl border border-rose-200 bg-rose-50/40 text-sm font-bold text-rose-950 focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
-            <select id="delivery-month" onchange="syncDeliveryDays()" class="px-3 py-3 rounded-xl border border-rose-200 bg-rose-50/40 text-sm font-bold text-rose-950 focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
-            <div class="flex items-center rounded-xl border border-rose-200 bg-rose-50/40 px-2.5">
-              <span class="text-sm font-extrabold text-rose-400">20</span>
-              <select id="delivery-yr-suffix" onchange="syncDeliveryDays()" class="w-full py-3 bg-transparent text-sm font-extrabold text-rose-950 focus:outline-none">
-                <option value="27">27</option>
-                <option value="28">28</option>
-                <option value="29">29</option>
-              </select>
-            </div>
+            <select id="delivery-month" onchange="onDeliveryMonthChange()" class="px-3 py-3 rounded-xl border border-rose-200 bg-rose-50/40 text-sm font-bold text-rose-950 focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
+            <select id="delivery-year" onchange="syncDeliveryDays()" class="hidden px-3 py-3 rounded-xl border border-rose-300 bg-rose-100/60 text-sm font-extrabold text-rose-950 focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
           </div>
         </div>
 
+        <!-- 6. AMOUNT -->
         <div>
           <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">
             6. Total Amount (₹) <span class="text-[10px] font-medium normal-case text-slate-400">(Added to income after completion)</span>
@@ -337,7 +325,6 @@
         <button onclick="closeSettingsModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center">✕</button>
       </div>
 
-      <!-- REGISTERED WHATSAPP NUMBER -->
       <div class="space-y-2">
         <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">Registered WhatsApp Number (Reminders & Recovery)</label>
         <div class="flex gap-2">
@@ -347,7 +334,6 @@
         </div>
       </div>
 
-      <!-- UPDATE LOGIN CREDENTIALS + SEND TO WHATSAPP -->
       <form id="change-auth-form" class="space-y-2.5 pt-3 border-t border-slate-100">
         <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">Change User ID / Password</label>
         <input type="text" id="new-userid" placeholder="New User ID" required
@@ -359,7 +345,6 @@
         </button>
       </form>
 
-      <!-- PHONE BACKUP & RESTORE -->
       <div class="space-y-2.5 pt-3 border-t border-slate-100">
         <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">Phone Backup & Restore</label>
         <div class="grid grid-cols-2 gap-2.5">
@@ -373,7 +358,6 @@
         </div>
       </div>
 
-      <!-- LOGOUT -->
       <div class="pt-2 border-t border-slate-100">
         <button onclick="logout()" class="w-full py-3 rounded-xl bg-rose-50 text-rose-600 font-bold text-sm">
           Lock & Logout
@@ -384,10 +368,7 @@
 
   <!-- ==================== 6. APPLICATION JAVASCRIPT ==================== -->
   <script>
-    const ALLOWED_SUFFIXES = [27, 28, 29];
-    const MIN_YEAR = 2027;
-    const MAX_YEAR = 2029;
-    const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
     const STORAGE_KEYS = {
       AUTH: 'priya_taylor_auth_fresh_v2',
@@ -404,29 +385,39 @@
       'Fitting'
     ];
 
-    function clampYear(y) {
-      if (y < MIN_YEAR) return MIN_YEAR;
-      if (y > MAX_YEAR) return MAX_YEAR;
-      return y;
+    function getTodayISO() {
+      const d = new Date();
+      return formatDateISO(d.getFullYear(), d.getMonth(), d.getDate());
     }
 
-    function getDefaultAllowedDateISO() {
-      const now = new Date();
-      const y = clampYear(now.getFullYear());
-      const m = now.getFullYear() < MIN_YEAR ? 0 : now.getMonth();
-      const d = now.getFullYear() < MIN_YEAR ? 1 : now.getDate();
-      return formatDateISO(y, m, d);
+    function getTomorrowISO() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      return formatDateISO(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+
+    function formatDateISO(year, monthIndex, day) {
+      const m = String(monthIndex + 1).padStart(2, '0');
+      const d = String(day).padStart(2, '0');
+      return `${year}-${m}-${d}`;
+    }
+
+    function formatReadableDate(isoStr) {
+      if (!isoStr) return '';
+      const [y, m, d] = isoStr.split('-').map(Number);
+      const date = new Date(y, m - 1, d);
+      return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
     let orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
     let settings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{"whatsapp":""}');
     let currentView = 'month';
-    let selectedDate = getDefaultAllowedDateISO();
-    let viewYear = clampYear(new Date().getFullYear());
-    let viewMonth = new Date().getFullYear() < MIN_YEAR ? 0 : new Date().getMonth();
+    let selectedDate = getTodayISO();
+    let viewYear = new Date().getFullYear();
+    let viewMonth = new Date().getMonth();
     let currentQuantities = {};
 
-    // ---------- CRYPTOGRAPHIC PASSWORD HASHING ----------
+    // ---------- CRYPTOGRAPHIC PASSWORD HASHING (UNCHANGED) ----------
     async function hashPassword(plainText) {
       const normalized = plainText.trim();
       if (window.crypto && window.crypto.subtle) {
@@ -456,7 +447,7 @@
       window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    // ---------- INITIALIZATION & AUTH GATE ----------
+    // ---------- INITIALIZATION & AUTH GATE (UNCHANGED) ----------
     function initApp() {
       initDateDropdowns();
       const savedAuth = JSON.parse(localStorage.getItem(STORAGE_KEYS.AUTH) || 'null');
@@ -471,7 +462,6 @@
       }
     }
 
-    // First-Time Setup Submit
     document.getElementById('setup-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const userId = document.getElementById('setup-userid').value.trim();
@@ -516,7 +506,6 @@
       }
     });
 
-    // Login Submit
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const userId = document.getElementById('login-userid').value.trim();
@@ -534,7 +523,6 @@
       }
     });
 
-    // ---------- FORGOT ID / PASSWORD RECOVERY FLOW ----------
     function openForgotModal() {
       document.getElementById('verify-wa-input').value = '';
       document.getElementById('forgot-error').classList.add('hidden');
@@ -559,7 +547,6 @@
         return;
       }
 
-      // Match full number or last 10 digits
       const isMatch = enteredWa === registeredWa ||
         (enteredWa.length >= 10 && registeredWa.endsWith(enteredWa.slice(-10)));
 
@@ -605,11 +592,19 @@
       renderAll();
     }
 
-    // ---------- DATE FUNCTIONS (20 FIXED + 27 / 28 / 29 ONLY) ----------
+    // ---------- DATE LOGIC: 11 MONTHS DEFAULT YEAR, ONLY DECEMBER ASKS FOR YEAR ----------
     function initDateDropdowns() {
-      const monthOptionsHTML = SHORT_MONTHS.map((m, idx) => `<option value="${idx}">${m}</option>`).join('');
+      const monthOptionsHTML = FULL_MONTHS.map((m, idx) => `<option value="${idx}">${m}</option>`).join('');
       document.getElementById('order-month').innerHTML = monthOptionsHTML;
       document.getElementById('delivery-month').innerHTML = monthOptionsHTML;
+
+      const baseYear = new Date().getFullYear();
+      const yearOptionsHTML = [baseYear - 1, baseYear, baseYear + 1]
+        .map(y => `<option value="${y}">${y}</option>`)
+        .join('');
+      document.getElementById('order-year').innerHTML = yearOptionsHTML;
+      document.getElementById('delivery-year').innerHTML = yearOptionsHTML;
+
       populateDaySelect('order-day', 31, 1);
       populateDaySelect('delivery-day', 31, 1);
     }
@@ -624,8 +619,37 @@
       sel.innerHTML = html;
     }
 
+    function toggleDecemberYearUI(prefix) {
+      const monthIdx = Number(document.getElementById(`${prefix}-month`).value);
+      const gridEl = document.getElementById(`${prefix}-date-grid`);
+      const yearSelectEl = document.getElementById(`${prefix}-year`);
+      const badgeEl = document.getElementById(`${prefix}-year-badge`);
+
+      // Month index 11 = December. Only December asks for the year; all other 11 months hide year selector.
+      if (monthIdx === 11) {
+        gridEl.className = 'grid grid-cols-3 gap-2';
+        yearSelectEl.classList.remove('hidden');
+        badgeEl.textContent = 'December: select year';
+      } else {
+        gridEl.className = 'grid grid-cols-2 gap-2';
+        yearSelectEl.classList.add('hidden');
+        yearSelectEl.value = String(new Date().getFullYear());
+        badgeEl.textContent = `Year: ${yearSelectEl.value}`;
+      }
+    }
+
+    function onOrderMonthChange() {
+      toggleDecemberYearUI('order');
+      syncOrderDays();
+    }
+
+    function onDeliveryMonthChange() {
+      toggleDecemberYearUI('delivery');
+      syncDeliveryDays();
+    }
+
     function syncOrderDays() {
-      const yr = 2000 + Number(document.getElementById('order-yr-suffix').value);
+      const yr = Number(document.getElementById('order-year').value) || new Date().getFullYear();
       const mo = Number(document.getElementById('order-month').value);
       const curDay = Number(document.getElementById('order-day').value) || 1;
       const maxDays = new Date(yr, mo + 1, 0).getDate();
@@ -633,7 +657,7 @@
     }
 
     function syncDeliveryDays() {
-      const yr = 2000 + Number(document.getElementById('delivery-yr-suffix').value);
+      const yr = Number(document.getElementById('delivery-year').value) || new Date().getFullYear();
       const mo = Number(document.getElementById('delivery-month').value);
       const curDay = Number(document.getElementById('delivery-day').value) || 1;
       const maxDays = new Date(yr, mo + 1, 0).getDate();
@@ -641,56 +665,41 @@
     }
 
     function setFormDateFields(prefix, isoStr) {
-      const fallback = getDefaultAllowedDateISO();
-      const [rawY, rawM, rawD] = (isoStr || fallback).split('-').map(Number);
-      const clampedY = clampYear(rawY);
-      const suffix = String(clampedY - 2000);
+      const [rawY, rawM, rawD] = (isoStr || getTodayISO()).split('-').map(Number);
+      const year = rawY || new Date().getFullYear();
       const monthIdx = (rawM || 1) - 1;
-      const maxDays = new Date(clampedY, monthIdx + 1, 0).getDate();
+      const day = rawD || 1;
 
-      document.getElementById(`${prefix}-yr-suffix`).value = suffix;
+      const yearSel = document.getElementById(`${prefix}-year`);
+      if (![...yearSel.options].some(opt => Number(opt.value) === year)) {
+        const opt = document.createElement('option');
+        opt.value = String(year);
+        opt.textContent = String(year);
+        yearSel.appendChild(opt);
+      }
+
       document.getElementById(`${prefix}-month`).value = String(monthIdx);
-      populateDaySelect(`${prefix}-day`, maxDays, rawD || 1);
+      yearSel.value = String(year);
+      toggleDecemberYearUI(prefix);
+
+      const maxDays = new Date(year, monthIdx + 1, 0).getDate();
+      populateDaySelect(`${prefix}-day`, maxDays, day);
     }
 
     function getFormDateISO(prefix) {
-      const suffix = Number(document.getElementById(`${prefix}-yr-suffix`).value);
-      const year = 2000 + suffix;
       const monthIdx = Number(document.getElementById(`${prefix}-month`).value);
       const day = Number(document.getElementById(`${prefix}-day`).value);
+      const year = monthIdx === 11
+        ? Number(document.getElementById(`${prefix}-year`).value)
+        : new Date().getFullYear();
       return formatDateISO(year, monthIdx, day);
     }
 
-    function getTodayISO() {
-      const d = new Date();
-      return formatDateISO(d.getFullYear(), d.getMonth(), d.getDate());
-    }
-
-    function getTomorrowISO() {
-      const d = new Date();
-      d.setDate(d.getDate() + 1);
-      return formatDateISO(d.getFullYear(), d.getMonth(), d.getDate());
-    }
-
-    function formatDateISO(year, monthIndex, day) {
-      const m = String(monthIndex + 1).padStart(2, '0');
-      const d = String(day).padStart(2, '0');
-      return `${year}-${m}-${d}`;
-    }
-
-    function formatReadableDate(isoStr) {
-      if (!isoStr) return '';
-      const [y, m, d] = isoStr.split('-').map(Number);
-      const date = new Date(y, m - 1, d);
-      return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-    }
-
-    function selectFixedYear(suffix) {
-      if (!ALLOWED_SUFFIXES.includes(suffix)) return;
-      viewYear = 2000 + suffix;
-      const [_, m, d] = selectedDate.split('-').map(Number);
-      const maxDayInMonth = new Date(viewYear, m, 0).getDate();
-      selectedDate = formatDateISO(viewYear, m - 1, Math.min(d, maxDayInMonth));
+    function jumpToToday() {
+      const now = new Date();
+      selectedDate = getTodayISO();
+      viewYear = now.getFullYear();
+      viewMonth = now.getMonth();
       renderAll();
     }
 
@@ -703,22 +712,18 @@
       if (currentView === 'day') {
         const [y, m, d] = selectedDate.split('-').map(Number);
         const next = new Date(y, m - 1, d + delta);
-        if (next.getFullYear() >= MIN_YEAR && next.getFullYear() <= MAX_YEAR) {
-          selectedDate = formatDateISO(next.getFullYear(), next.getMonth(), next.getDate());
-          viewYear = next.getFullYear();
-          viewMonth = next.getMonth();
-        }
+        selectedDate = formatDateISO(next.getFullYear(), next.getMonth(), next.getDate());
+        viewYear = next.getFullYear();
+        viewMonth = next.getMonth();
       } else if (currentView === 'month') {
         let nextMonth = viewMonth + delta;
         let nextYear = viewYear;
         if (nextMonth > 11) { nextMonth = 0; nextYear++; }
         if (nextMonth < 0) { nextMonth = 11; nextYear--; }
-        if (nextYear >= MIN_YEAR && nextYear <= MAX_YEAR) {
-          viewMonth = nextMonth;
-          viewYear = nextYear;
-        }
+        viewMonth = nextMonth;
+        viewYear = nextYear;
       } else if (currentView === 'year') {
-        viewYear = clampYear(viewYear + delta);
+        viewYear += delta;
       }
       renderAll();
     }
@@ -817,19 +822,9 @@ ${listText}
       ['day', 'month', 'year'].forEach(v => {
         const btn = document.getElementById(`tab-${v}`);
         if (v === currentView) {
-          btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-rose-600 shadow-xs transition';
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white text-rose-600 shadow-xs transition';
         } else {
-          btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition';
-        }
-      });
-
-      ALLOWED_SUFFIXES.forEach(suffix => {
-        const fullYear = 2000 + suffix;
-        const btn = document.getElementById(`yr-btn-${suffix}`);
-        if (viewYear === fullYear) {
-          btn.className = 'px-2 py-1 rounded-lg text-xs font-extrabold bg-rose-600 text-white shadow-xs transition';
-        } else {
-          btn.className = 'px-2 py-1 rounded-lg text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition';
         }
       });
 
@@ -844,8 +839,7 @@ ${listText}
     }
 
     function renderMonthView(container) {
-      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-      document.getElementById('header-subtitle').textContent = `${monthNames[viewMonth]} ${viewYear}`;
+      document.getElementById('header-subtitle').textContent = `${FULL_MONTHS[viewMonth]} ${viewYear}`;
 
       const firstDay = new Date(viewYear, viewMonth, 1).getDay();
       const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -885,7 +879,7 @@ ${listText}
 
       container.innerHTML = `
         <div class="flex items-center justify-between">
-          <h2 class="text-lg font-extrabold text-slate-900">${monthNames[viewMonth]} ${viewYear}</h2>
+          <h2 class="text-lg font-extrabold text-slate-900">${FULL_MONTHS[viewMonth]} ${viewYear}</h2>
           <div class="flex items-center gap-2 text-[10px] font-bold">
             <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800">In = Visited</span>
             <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">Due = Delivery</span>
@@ -999,9 +993,9 @@ ${listText}
 
     function renderYearView(container) {
       document.getElementById('header-subtitle').textContent = `Year ${viewYear}`;
-      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-      const cards = monthNames.map((name, idx) => {
+      const cards = shortMonths.map((name, idx) => {
         const prefix = `${viewYear}-${String(idx + 1).padStart(2, '0')}`;
         const monthOrders = orders.filter(o => o.orderDate.startsWith(prefix));
         const completedRev = monthOrders
@@ -1021,15 +1015,7 @@ ${listText}
       container.innerHTML = `
         <div class="flex items-center justify-between">
           <h2 class="text-lg font-extrabold text-slate-900">${viewYear} Overview</h2>
-          <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-            <span class="pl-2 pr-1 text-xs font-extrabold text-slate-400">20</span>
-            ${ALLOWED_SUFFIXES.map(s => `
-              <button onclick="selectFixedYear(${s})"
-                class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${viewYear === 2000 + s ? 'bg-rose-600 text-white' : 'text-slate-600'}">
-                ${s}
-              </button>
-            `).join('')}
-          </div>
+          <span class="text-xs font-bold text-slate-400">Tap any month</span>
         </div>
         <div class="grid grid-cols-3 gap-2.5">
           ${cards}
@@ -1067,9 +1053,9 @@ ${listText}
         document.getElementById('edit-order-id').value = '';
         document.getElementById('cust-name').value = '';
         document.getElementById('cust-phone').value = '';
-        const baseDate = selectedDate || getDefaultAllowedDateISO();
-        setFormDateFields('order', baseDate);
-        setFormDateFields('delivery', baseDate);
+        // Order date defaults to Today automatically
+        setFormDateFields('order', getTodayISO());
+        setFormDateFields('delivery', getTodayISO());
         document.getElementById('order-amount').value = '';
       }
 
@@ -1260,11 +1246,13 @@ ${listText}
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
+
     if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-        });
-      }
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      });
+    }
+
     initApp();
   </script>
 </body>
