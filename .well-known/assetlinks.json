@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.adityaspawar12_hash.twa",
+        "sha256_cert_fingerprints": ["18:DA:C6:98:E9:BB:1D:2C:2B:37:55:90:EF:17:C8:EA:0D:E2:21:D8:53:F7:8F:F4:1D:4F:D1:A1:82:94:95:7E"]
+      }
+    }]
